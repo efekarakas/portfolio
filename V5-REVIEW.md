@@ -4,16 +4,21 @@ Kontrol tarihi: 14 Aralık 2026 (Europe/Istanbul).
 
 ## Kaynağın korunması
 
-Yüklenen tek dosya `Efe-Karakas-Portfolio-V5.html` (65.885 bayt), özgün adıyla
-depo köküne alındı. Yüklemede ek klasör veya varlık dosyası bulunmuyordu.
-Tasarım, içerik, CSS ve JavaScript değiştirilmedi. Pages için `index.html`
-birebir kopyası ve `.nojekyll` eklendi. Mevcut README açıklaması korundu.
+Yüklenen tek dosya özgün adıyla depo kökünde tek düzenleme kaynağıdır.
+Ek varlık dosyası veya harici bağımlılık eklenmedi. Metinler, bağlantılar,
+sayfa düzeni, renkler ve yönlendirme JavaScript'i korundu.
 
-Yüklenen dosya ve iki depo kopyasının SHA-256 değeri aynıdır:
+14 Aralık düzeltmesi: 26 çapraz, 50 sağ ve 22 sol ok (toplam 98), sistem
+fontuna bağlı karakterler yerine `currentColor` ve `em` boyutlarını kullanan
+satır içi SVG ile çizilir. Dekoratif SVG'ler `aria-hidden` ve `focusable=false`
+ile bağlantı adlarını veya klavye odağını değiştirmez. Ok dönüşümleri ve eklenen
+ikon CSS'i geri alındığında önceki HTML'nin birebir elde edildiği doğrulandı.
 
-```text
-2884bf8a676747e79c549d1c6335ad06ed16557a1a91b131a84b922c7c5289a9
-```
+`index.html`, `python3 scripts/sync_html.py` ile tek kaynaktan üretilir.
+`--check` farkı yazmadan algılar; GitHub Actions her push/PR üzerinde kontrol eder.
+Eksik hedef, hedefte elle değişiklik, kaynak güncellemesi, bayt koruması ve yeniden
+üretim senaryolarını kapsayan senkronizasyon testi geçti. Zorunlu merge kontrolü
+olarak dal koruması yapılandırılmadı; başarısız kontrol atlanmamalıdır.
 
 ## Doğrulama
 
@@ -53,7 +58,7 @@ bu bilgiler de herkes tarafından görülebilir. Redaksiyon yapılmadı.
 
 1. **Dış bağlantılar doğrulanamadı.** Aşağıdaki dört benzersiz URL'ye GET isteği
    ortamın proxy/ağ filtresinde `Tunnel connection failed: 403 Forbidden` ile
-   engellendi. Bu, hedef sitelerin 403 döndürdüğünü veya bağlantıların bozuk
+   engellendi. Düzeltme sonrasında yeniden deneme de aynı sonucu verdi. Bu, hedef sitelerin 403 döndürdüğünü veya bağlantıların bozuk
    olduğunu göstermez. Kaynaklardaki iddiaların doğruluğu da doğrulanmış değildir.
    - https://robochallenge.ro/standings/11
    - https://robochallenge.ro/participants/countries
@@ -61,13 +66,10 @@ bu bilgiler de herkes tarafından görülebilir. Redaksiyon yapılmadı.
    - https://www-en.trakya.edu.tr/news/trakya-university-students-successfully-represented-our-university-at-robochallenge-2026
 2. **JavaScript kapalıyken gezinme sınırlı.** `#en/` açıldığında Türkçe ana sayfa
    görünür; dil ve proje geçişleri JavaScript gerektirir. Özgün davranış korundu.
-3. **Ok simgeleri fonta bağlı.** Bu Linux test ortamındaki ekran görüntülerinde
-   bazı `↗` işaretleri eksik glif kutusu olarak görünüyor. Kaynakta doğru Unicode
-   karakteri var; kullanılan sistem fontlarına bağlı görünüm farkı için gerçek
-   hedef cihazlarda kontrol önerilir. Tasarım veya font değiştirilmedi.
-4. **İki HTML kopyası birlikte güncellenmeli.** Dosya adını koruyup Pages ana
-   girişini sağlamak için kullanılan kopyaların zamanla ayrışmaması gerekir;
-   README'deki `cp` ve `cmp` komutları bunu kontrol eder.
+3. **Ok simgeleri düzeltildi.** SVG çizimleri font gliflerine bağlı değildir;
+   mevcut yerleşim ve renkleri kullanır. Mobil ve masaüstü görsel kontrolü yapıldı.
+4. **HTML farklılaşması kontrol altında.** Tek kaynak, üretim komutu ve CI eşitlik
+   kontrolü eklendi. `index.html` elle düzenlenmemelidir.
 
 GitHub Pages için dosya yapısı hazırdır. Yayın ayarı değiştirilmedi;
 `main` dalına birleştirme yapılmadan incelemeye sunulur.
